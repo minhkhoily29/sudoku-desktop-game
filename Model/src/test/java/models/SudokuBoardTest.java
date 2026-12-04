@@ -15,6 +15,24 @@ import sudoku.model.solver.BacktrackingSudokuSolver;
 public class SudokuBoardTest {
 
     @Test
+    void oneCellEndGame() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        int[][] solvedGrid = provideInitiallyCorrectBoards()[0];
+
+        for (int row = 0; row < solvedGrid.length; row++) {
+            for (int column = 0; column < solvedGrid[row].length; column++) {
+                board.setField(column, row, solvedGrid[row][column]);
+            }
+        }
+
+        assertTrue(board.checkEndGame(), "A solved board should count as complete");
+
+        board.setField(0, 0, 0);
+
+        assertFalse(board.checkEndGame(), "A board with one empty cell should be incomplete");
+    }
+
+    @Test
     void testFillBoardCorrectness() {
         SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
 
